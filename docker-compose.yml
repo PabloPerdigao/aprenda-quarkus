@@ -1,0 +1,45 @@
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # Necessário no Linux para acessar o host
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      - prometheus
+
+  # interface para armazenar rastreamento e visualizar/analisar operações
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    container_name: jaeger
+    ports:
+      - "16686:16686" # Interface Web (UI) do Jaeger
+      - "4317:4317"   # Receptor OTLP via gRPC (padrão do Quarkus)
+      - "4318:4318"   # Receptor OTLP via HTTP
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true
+
+  # Configuração Keycloak
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    container_name: keycloak
+    command: start-dev --import-realm --features=scripts
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      - "8189:8080"
+    volumes:
+      - ./quarkus-realm.json:/opt/keycloak/data/import/quarkus-realm.json:ro
