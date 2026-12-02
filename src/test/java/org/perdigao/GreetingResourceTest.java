@@ -1,4 +1,4 @@
-package org.perdigao;
+package org.perdigao.hello;
 
 import io.quarkus.test.junit.QuarkusTest;
 import org.junit.jupiter.api.Test;

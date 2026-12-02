@@ -5,10 +5,12 @@ import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
+import org.eclipse.microprofile.openapi.annotations.tags.Tag;
 
 import java.util.List;
 
-@Path(("/Produtos"))
+@Path("/Produtos")
+@Tag(name = "produto - Hibernate")
 @Transactional // métodos participam da transação com o banco de dados.
 public class ProdutosResource {
     @Inject

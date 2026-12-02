@@ -1,6 +1,5 @@
-package org.perdigao.openapi;
+package org.perdigao.monitoramento.openapi;
 
-import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import org.eclipse.microprofile.openapi.annotations.Operation;

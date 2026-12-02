@@ -1,4 +1,4 @@
-package org.perdigao.openapi;
+package org.perdigao.monitoramento.openapi;
 
 import jakarta.ws.rs.core.Application;
 import org.eclipse.microprofile.openapi.annotations.OpenAPIDefinition;
